@@ -4,919 +4,1431 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Lotus Learning Academy — a fictional tuition centre demonstration website for Classes 6 to 10 in Hyderabad.">
+    <title>Lotus Learning Academy | Tuition for Classes 6–10</title>
 
-    <title>Lotus Learning Academy | Demo Website</title>
+    <meta name="description" content="Lotus Learning Academy is a fictional educational website concept based in Hyderabad, featuring Mathematics, Science and English tuition for Classes 6 to 10.">
+    <meta name="theme-color" content="#162b3d">
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta property="og:title" content="Lotus Learning Academy">
+    <meta property="og:description" content="A fictional educational institution website and portfolio demonstration.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='5' fill='%23162b3d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23f8f5ed'%3EL%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://images.pexels.com">
+
+    <!--
+        PORTFOLIO DEMONSTRATION
+
+        Lotus Learning Academy is fictional.
+        All photographs are illustrative, not photographs of the academy.
+
+        Hero photograph:
+        Janmesh Shah / Pexels
+        https://www.pexels.com/photo/30703604/
+        License: https://www.pexels.com/license/
+
+        Study photograph:
+        Jess Bailey / Unsplash
+        https://unsplash.com/photos/gAwYPv2XzV4
+        License: https://unsplash.com/license
+
+        Photographs require an internet connection.
+        Source pages and licenses were checked, but direct CDN image
+        playback could not be independently verified here.
+        Image-loading fallbacks are included.
+        The demo is intentionally excluded from search indexing.
+    -->
 
     <style>
+        /* =====================================================
+           DESIGN SYSTEM
+        ===================================================== */
+
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --navy: #0f2344;
-            --light-blue: #eff6ff;
+            --ivory: #f8f6ef;
+            --paper: #fffdf8;
             --white: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #dbeafe;
-            --shadow: 0 15px 45px rgba(37, 99, 235, 0.10);
+            --navy: #162b3d;
+            --navy-dark: #102131;
+            --charcoal: #282b2b;
+            --muted: #565f61;
+            --gold: #947849;
+            --line: #d8d7ce;
+            --soft: #eeece4;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: "Segoe UI", Arial, sans-serif;
+            --width: 1180px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;
+            scroll-padding-top: 110px;
         }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.7;
-            overflow-x: hidden;
+            margin: 0;
+            background: var(--ivory);
+            color: var(--charcoal);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html[lang="te"] body {
+            font-family: "Nirmala UI", "Noto Sans Telugu",
+                         Gautami, sans-serif;
+        }
+
+        html[lang="te"] h1,
+        html[lang="te"] h2,
+        html[lang="te"] h3 {
+            font-family: "Nirmala UI", "Noto Sans Telugu",
+                         Gautami, sans-serif;
+        }
+
+        h1, h2, h3, p, figure {
+            margin: 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--navy);
+            font-family: var(--serif);
+            font-weight: 400;
+            line-height: 1.2;
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
 
         button {
             font: inherit;
         }
 
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #60a5fa;
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        :focus-visible {
+            outline: 3px solid #4378ac;
             outline-offset: 5px;
         }
 
+        ::selection {
+            color: white;
+            background: var(--navy);
+        }
+
         .container {
-            width: min(1180px, 90%);
-            margin: auto;
+            width: min(var(--width), 89%);
+            margin-inline: auto;
         }
 
-        section {
-            padding: 100px 0;
+        .section {
+            padding: 94px 0;
         }
 
-        /* DEMO NOTICE */
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 38px;
+        }
 
-        .demo-banner {
+        .section-heading h2 {
+            font-size: clamp(32px, 4vw, 47px);
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .rule {
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            margin: 22px 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 20px;
+            z-index: 2000;
             background: var(--navy);
             color: white;
-            text-align: center;
-            padding: 9px 20px;
-            font-size: 12px;
-            letter-spacing: 0.8px;
+            padding: 12px 20px;
         }
 
-        /* NAVIGATION */
+        .skip-link:focus {
+            top: 12px;
+        }
 
-        header {
+        /* =====================================================
+           DEMO NOTICE AND HEADER
+        ===================================================== */
+
+        .demo-notice {
+            background: var(--navy-dark);
+            color: #f2eee5;
+            text-align: center;
+            padding: 8px 18px;
+            font-size: 11px;
+            letter-spacing: 0.7px;
+        }
+
+        .site-header {
             position: sticky;
             top: 0;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid #e2e8f0;
+            z-index: 100;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
         }
 
-        nav {
+        .header-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 78px;
-            gap: 25px;
+            gap: 28px;
+            min-height: 88px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            flex-shrink: 0;
+            gap: 13px;
         }
 
-        .logo {
+        .brand-mark {
+            width: 47px;
+            height: 51px;
             display: grid;
             place-items: center;
-            width: 48px;
-            height: 48px;
-            color: white;
-            background: linear-gradient(135deg, #2563eb, #60a5fa);
-            border-radius: 14px;
-            font-size: 27px;
+            background: var(--navy);
+            color: var(--ivory);
+            font-family: var(--serif);
+            font-size: 31px;
+            border-bottom: 3px solid var(--gold);
         }
 
         .brand-name {
-            color: var(--navy);
-            font-size: 19px;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-
-        .brand-name small {
             display: block;
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 500;
+            font-family: var(--serif);
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.2;
         }
 
-        .nav-links {
+        .brand-location {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .site-nav {
             display: flex;
             align-items: center;
-            gap: 28px;
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin: 0;
+            padding: 0;
             list-style: none;
         }
 
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px 27px;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-primary {
-            color: white;
-            background: var(--primary);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
-        }
-
-        .btn-primary:hover {
-            color: white;
-            background: var(--primary-dark);
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background: var(--light-blue);
-            transform: translateY(-3px);
-        }
-
-        .menu-toggle {
-            display: none;
-            border: none;
-            background: transparent;
-            font-size: 27px;
-            color: var(--navy);
-            cursor: pointer;
-        }
-
-        /* HERO SECTION */
-
-        .hero {
+        .nav-list a {
+            display: block;
             position: relative;
-            overflow: hidden;
-            padding: 110px 0;
-            background: linear-gradient(
-                120deg,
-                #f8fbff 10%,
-                #eff6ff 60%,
-                #dbeafe 100%
-            );
-        }
-
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero::before {
-            width: 450px;
-            height: 450px;
-            right: -180px;
-            top: -210px;
-            border: 65px solid rgba(37, 99, 235, 0.06);
-        }
-
-        .hero::after {
-            width: 250px;
-            height: 250px;
-            left: -160px;
-            bottom: -120px;
-            background: rgba(96, 165, 250, 0.10);
-        }
-
-        .hero-grid {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            align-items: center;
-            gap: 65px;
-        }
-
-        .tag {
-            display: inline-block;
-            color: var(--primary-dark);
-            background: #dbeafe;
-            padding: 7px 16px;
-            border-radius: 30px;
+            padding: 7px 0;
             font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            color: var(--navy);
-            font-size: clamp(40px, 5.5vw, 68px);
-            font-weight: 800;
-            line-height: 1.14;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 span {
-            color: var(--primary);
-        }
-
-        .hero p {
-            color: var(--muted);
-            max-width: 560px;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .hero-details {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 35px;
-            color: var(--muted);
-            font-size: 14px;
             font-weight: 600;
+            color: var(--charcoal);
         }
 
-        .learning-card {
-            padding: 30px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 26px;
-            box-shadow: 0 25px 70px rgba(37, 99, 235, 0.15);
-            animation: float 5s ease-in-out infinite;
+        .nav-list a::after {
+            position: absolute;
+            content: "";
+            left: 0;
+            bottom: 1px;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 180ms ease;
         }
 
-        .learning-card h2 {
-            color: var(--navy);
-            font-size: 25px;
-            margin-bottom: 4px;
+        .nav-list a:hover::after,
+        .nav-list a:focus-visible::after {
+            width: 100%;
         }
 
-        .learning-card > p {
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-
-        .mini-course {
+        .header-actions {
             display: flex;
             align-items: center;
             gap: 16px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 15px;
-            border-radius: 14px;
-            margin-bottom: 13px;
         }
 
-        .mini-course strong {
+        .languages {
+            display: none;
+            align-items: center;
+            border: 1px solid var(--line);
+        }
+
+        .js .languages {
+            display: flex;
+        }
+
+        .language-button {
+            border: 0;
+            background: transparent;
+            color: var(--navy);
+            cursor: pointer;
+            padding: 9px 12px;
+            font-size: 12px;
+            min-height: 40px;
+        }
+
+        .language-button[aria-pressed="true"] {
+            background: var(--navy);
+            color: white;
+        }
+
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .menu-button span {
+            display: block;
+            height: 2px;
+            background: currentColor;
+            margin: 4px 0;
+            transition: transform 180ms ease, opacity 180ms ease;
+        }
+
+        .menu-button[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .menu-button[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-button[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 49px;
+            border: 1px solid var(--navy);
+            padding: 12px 23px;
+            color: var(--navy);
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 180ms ease,
+                        color 180ms ease,
+                        border-color 180ms ease;
+        }
+
+        .button-primary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--navy-dark);
+        }
+
+        .button-secondary:hover {
+            background: var(--soft);
+        }
+
+        .button:disabled {
+            background: #e8e7e1;
+            border-color: #c3c3bb;
+            color: #606660;
+            cursor: not-allowed;
+        }
+
+        .arrow {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        /* =====================================================
+           EDITORIAL HERO
+        ===================================================== */
+
+        .hero {
+            padding: 64px 0 0;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-copy {
+            padding: 15px 0 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(46px, 5.4vw, 72px);
+            letter-spacing: -2.8px;
+            line-height: 1.08;
+            max-width: 570px;
+        }
+
+        .hero h1 span {
             display: block;
             color: var(--navy);
         }
 
-        .mini-course small {
+        .hero-description {
+            max-width: 445px;
+            font-size: 17px;
             color: var(--muted);
-            font-size: 12px;
+            margin-top: 24px;
+            margin-bottom: 29px;
         }
 
-        .mini-icon {
-            flex-shrink: 0;
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-figure {
+            position: relative;
+            min-width: 0;
+        }
+
+        .image-frame {
+            position: relative;
+            overflow: hidden;
+            background: #e4e1d5;
+        }
+
+        .hero-image {
+            aspect-ratio: 5 / 4;
+        }
+
+        .image-frame img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image img {
+            object-position: center 49%;
+        }
+
+        .image-fallback {
+            position: absolute;
+            inset: 0;
             display: grid;
+            text-align: center;
             place-items: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            color: var(--primary);
-            background: #dbeafe;
+            padding: 30px;
+            color: var(--navy);
+            font-family: var(--serif);
             font-size: 23px;
         }
 
-        .class-label {
-            margin-top: 20px;
-            background: var(--primary);
-            color: white;
-            padding: 14px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        /* SECTION HEADINGS */
-
-        .section-heading {
-            max-width: 650px;
-            text-align: center;
-            margin: 0 auto 50px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            color: var(--primary);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .section-heading h2,
-        .about-content h2,
-        .hours-content h2 {
-            color: var(--navy);
-            font-size: clamp(30px, 4vw, 43px);
-            line-height: 1.25;
-            margin-bottom: 18px;
-        }
-
-        .section-heading p,
-        .about-content p,
-        .hours-content p {
-            color: var(--muted);
-        }
-
-        /* ABOUT SECTION */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 65px;
-        }
-
-        .about-visual {
-            position: relative;
-            background: linear-gradient(145deg, #1d4ed8, #60a5fa);
-            border-radius: 24px;
-            padding: 35px;
-            color: white;
-            min-height: 390px;
+        .photo-caption {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
         }
 
-        .about-visual::before {
-            content: "";
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            right: -100px;
-            top: -100px;
-            border: 40px solid rgba(255, 255, 255, 0.10);
-            border-radius: 50%;
+        .photo-caption a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        .about-visual h3 {
-            position: relative;
-            font-size: 30px;
-            line-height: 1.3;
+        .hero-facts {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            margin-top: 43px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .fact {
+            padding: 23px 25px;
+            border-right: 1px solid var(--line);
+        }
+
+        .fact:first-child {
+            padding-left: 0;
+        }
+
+        .fact:last-child {
+            border-right: 0;
+        }
+
+        .fact-label {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .fact-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 85px;
+        }
+
+        .about-copy h2 {
+            font-size: clamp(33px, 4vw, 47px);
+            letter-spacing: -1px;
+            max-width: 550px;
             margin-bottom: 25px;
         }
 
-        .about-stats {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+        .about-copy p {
+            color: var(--muted);
+            margin-bottom: 17px;
         }
 
-        .stat {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 15px;
-            padding: 20px;
+        .about-image {
+            aspect-ratio: 4 / 3;
         }
 
-        .stat strong {
-            display: block;
-            font-size: 30px;
-            font-weight: 800;
+        .about-image img {
+            object-position: center;
         }
 
-        .stat span {
-            font-size: 13px;
-        }
-
-        .about-content p {
-            margin-bottom: 18px;
-        }
-
-        .feature-list {
+        .approach-list {
+            margin: 28px 0 0;
+            padding: 0;
             list-style: none;
-            margin-top: 25px;
+            border-top: 1px solid var(--line);
         }
 
-        .feature-list li {
+        .approach-list li {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 14px;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .check {
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            width: 27px;
-            height: 27px;
-            border-radius: 50%;
-            background: #dbeafe;
-            color: var(--primary);
+            align-items: flex-start;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
             font-size: 14px;
-            font-weight: bold;
         }
 
-        /* COURSES SECTION */
+        .approach-list li::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            margin-top: 9px;
+            background: var(--gold);
+        }
 
-        .courses {
-            background: #f8fbff;
+        /* =====================================================
+           COURSE INFORMATION
+        ===================================================== */
+
+        .subjects {
+            background: var(--paper);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
         }
 
         .course-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            align-items: start;
         }
 
-        .course-card {
-            position: relative;
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            padding: 32px;
-            box-shadow: 0 5px 20px rgba(15, 35, 68, 0.04);
-            transition: transform 0.35s, box-shadow 0.35s;
+        .course {
+            min-width: 0;
+            border-right: 1px solid var(--line);
+            padding: 30px 29px;
+            transition: background 200ms ease;
         }
 
-        .course-card:hover {
-            transform: translateY(-9px);
-            box-shadow: var(--shadow);
+        .course:first-child {
+            padding-left: 0;
         }
 
-        .course-icon {
-            display: grid;
-            place-items: center;
-            width: 65px;
-            height: 65px;
-            border-radius: 17px;
-            margin-bottom: 22px;
-            font-size: 30px;
-            background: #dbeafe;
-            color: #2563eb;
+        .course:last-child {
+            border-right: 0;
+            padding-right: 0;
         }
 
-        .science .course-icon {
-            background: #dcfce7;
-            color: #15803d;
-        }
-
-        .english .course-icon {
-            background: #ede9fe;
-            color: #7c3aed;
-        }
-
-        .course-card h3 {
-            font-size: 23px;
+        .course-symbol {
+            display: block;
             color: var(--navy);
-            margin-bottom: 10px;
-        }
-
-        .course-card p {
-            color: var(--muted);
-            font-size: 15px;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 37px;
             margin-bottom: 20px;
+            line-height: 1;
         }
 
-        .course-card ul {
-            list-style: none;
-            border-top: 1px solid #e2e8f0;
-            padding-top: 18px;
-        }
-
-        .course-card li {
-            color: #475569;
-            font-size: 14px;
-            padding: 7px 0;
-        }
-
-        .course-card li::before {
-            content: "✓";
-            color: var(--primary);
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .course-badge {
-            display: inline-block;
-            margin-top: 20px;
-            background: var(--light-blue);
-            color: var(--primary);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 7px 12px;
-            border-radius: 7px;
-        }
-
-        /* OPENING HOURS */
-
-        .hours-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            align-items: center;
-            gap: 65px;
-        }
-
-        .hours-content p {
-            margin-bottom: 25px;
-        }
-
-        .hours-card {
-            padding: 30px;
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .hours-card h3 {
-            font-size: 23px;
+        .course-name {
+            display: block;
+            font-family: var(--serif);
             color: var(--navy);
-            padding-bottom: 15px;
+            font-size: 27px;
+            line-height: 1.3;
+            margin-bottom: 12px;
         }
 
-        .hours-row {
+        .course-description {
+            display: block;
+            font-size: 14px;
+            color: var(--muted);
+            min-height: 80px;
+        }
+
+        details > summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details > summary::marker {
+            content: "";
+        }
+
+        .course:hover .course-name {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 6px;
+        }
+
+        .course-control {
+            margin-top: 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
-            padding: 13px 0;
-            border-bottom: 1px solid #e2e8f0;
-            font-size: 15px;
-        }
-
-        .hours-row:last-child {
-            border-bottom: none;
-        }
-
-        .hours-row span:first-child {
+            color: var(--navy);
+            font-size: 13px;
             font-weight: 600;
         }
 
-        .hours-row span:last-child {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .hours-row.closed span:last-child {
-            color: #b91c1c;
-        }
-
-        /* CONTACT SECTION */
-
-        .contact {
-            background: linear-gradient(135deg, #0f2344, #163b75);
-            color: white;
-        }
-
-        .contact .section-heading h2,
-        .contact .eyebrow {
-            color: white;
-        }
-
-        .contact .section-heading p {
-            color: #bfdbfe;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .contact-card {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 32px 22px;
-            border-radius: 18px;
-            text-align: center;
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .contact-card:hover {
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateY(-5px);
-        }
-
-        .contact-icon {
+        .toggle-icon {
             display: grid;
             place-items: center;
-            width: 55px;
-            height: 55px;
-            border-radius: 15px;
-            margin: 0 auto 17px;
-            background: rgba(96, 165, 250, 0.20);
-            font-size: 25px;
+            flex-shrink: 0;
+            width: 29px;
+            height: 29px;
+            border: 1px solid var(--line);
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: 400;
         }
 
-        .contact-card h3 {
-            font-size: 19px;
-            margin-bottom: 10px;
+        .toggle-icon::before {
+            content: "+";
         }
 
-        .contact-card p {
-            color: #dbeafe;
+        details[open] > summary .toggle-icon::before {
+            content: "−";
+        }
+
+        .course-body {
+            padding-top: 18px;
+            margin-top: 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        .course-body ul {
+            padding-left: 18px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .course-body li {
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================
+           CURRICULUM
+        ===================================================== */
+
+        .curriculum-layout {
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            align-items: start;
+            gap: 80px;
+        }
+
+        .curriculum-intro h2 {
+            font-size: clamp(33px, 4vw, 47px);
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+        }
+
+        .curriculum-intro p {
+            color: var(--muted);
+            margin-bottom: 17px;
+        }
+
+        .curriculum-note {
+            font-size: 12px;
+            border-left: 2px solid var(--gold);
+            padding-left: 14px;
+            margin-top: 24px;
+        }
+
+        .curriculum-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .class-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .class-item > summary {
+            display: grid;
+            grid-template-columns: 95px 1fr 30px;
+            gap: 20px;
+            align-items: center;
+            padding: 22px 0;
+        }
+
+        .class-title {
+            font-family: var(--serif);
+            font-size: 23px;
+            color: var(--navy);
+        }
+
+        .class-focus {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .class-item summary:hover .class-title {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .class-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            background: var(--soft);
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .curriculum-subject {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .curriculum-subject strong {
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .curriculum-subject p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =====================================================
+           OPENING HOURS
+        ===================================================== */
+
+        .hours {
+            background: var(--navy);
+            color: var(--ivory);
+            padding: 65px 0;
+        }
+
+        .hours-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hours h2 {
+            color: var(--ivory);
+            font-size: clamp(32px, 4vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        .hours-copy p {
+            color: #d0d8dd;
             font-size: 15px;
-            overflow-wrap: anywhere;
         }
 
-        .contact-card small {
-            color: #93c5fd;
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--ivory);
+            font-size: 15px;
+        }
+
+        .hours-table th,
+        .hours-table td {
+            padding: 22px 0;
+            border-top: 1px solid #526474;
+            text-align: left;
+        }
+
+        .hours-table tr:last-child th,
+        .hours-table tr:last-child td {
+            border-bottom: 1px solid #526474;
+        }
+
+        .hours-table th {
+            font-weight: 400;
+        }
+
+        .hours-table td {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .hours-table tr:last-child td {
+            color: #d0d8dd;
+            font-weight: 400;
+        }
+
+        .timezone-note {
+            color: #d0d8dd;
+            font-size: 11px;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        /* =====================================================
+           FAQ
+        ===================================================== */
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            gap: 80px;
+        }
+
+        .faq-intro h2 {
+            font-size: clamp(33px, 4vw, 47px);
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .faq-intro p {
+            color: var(--muted);
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 21px 0;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .faq-item summary:hover {
+            color: #42617a;
+        }
+
+        .faq-answer {
+            color: var(--muted);
+            font-size: 14px;
+            padding: 0 40px 22px 0;
+        }
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+
+        .contact {
+            background: var(--paper);
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 85px;
+            align-items: start;
+        }
+
+        .contact-copy h2 {
+            font-size: clamp(33px, 4vw, 47px);
+            margin-bottom: 20px;
+        }
+
+        .contact-copy p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .contact-demo-note {
+            margin-top: 25px;
+            border-left: 2px solid var(--gold);
+            padding: 9px 0 9px 16px;
+            font-size: 13px;
+        }
+
+        .contact-details {
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-row {
+            display: grid;
+            grid-template-columns: 105px 1fr;
+            align-items: start;
+            gap: 20px;
+            padding: 19px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .contact-row strong {
+            color: var(--navy);
+        }
+
+        .contact-row span {
+            color: var(--muted);
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .disabled-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 13px;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            background: var(--navy-dark);
+            color: #d0d8dd;
+            padding: 38px 0 24px;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 28px;
+        }
+
+        .footer-brand {
+            font-family: var(--serif);
+            color: var(--ivory);
+            font-size: 23px;
+        }
+
+        .footer-description {
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
             font-size: 12px;
         }
 
-        .contact-notice {
-            text-align: center;
-            margin-top: 32px;
-            padding: 15px;
-            font-size: 13px;
-            color: #bfdbfe;
-            border: 1px dashed rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #09172e;
-            color: #94a3b8;
-            padding: 25px 0;
-            text-align: center;
-            font-size: 13px;
-        }
-
-        footer strong {
+        .footer a:hover {
             color: white;
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
-        footer p + p {
-            margin-top: 6px;
+        .footer-bottom {
+            border-top: 1px solid #465563;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 11px;
         }
 
-        /* BACK TO TOP */
+        .license-links a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
 
-        .back-to-top {
-            position: fixed;
-            right: 22px;
-            bottom: 22px;
-            width: 46px;
-            height: 46px;
-            display: grid;
-            place-items: center;
-            color: white;
-            background: var(--primary);
-            border: none;
-            border-radius: 12px;
-            font-size: 22px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
+        /* =====================================================
+           RESTRAINED SCROLL TRANSITIONS
+        ===================================================== */
+
+        .motion .reveal {
             opacity: 0;
-            visibility: hidden;
-            transform: translateY(15px);
-            transition: 0.3s;
-            z-index: 999;
+            transform: translateY(12px);
+            transition: opacity 450ms ease,
+                        transform 450ms ease;
         }
 
-        .back-to-top.visible {
+        .motion .reveal.is-visible {
             opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
+            transform: none;
         }
 
-        /* ANIMATIONS */
+        /* =====================================================
+           TABLET
+        ===================================================== */
 
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-9px);
-            }
-        }
-
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .js .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* TABLET RESPONSIVENESS */
-
-        @media (max-width: 950px) {
-            .nav-links {
-                gap: 17px;
-            }
-
-            .nav-cta {
-                display: none;
-            }
-
-            .hero-grid,
-            .about-grid,
-            .hours-grid {
-                gap: 35px;
-            }
-
-            .course-grid {
+        @media (max-width: 1080px) {
+            .header-inner {
                 gap: 15px;
             }
 
-            .course-card {
-                padding: 23px;
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .nav-list {
+                gap: 16px;
+            }
+
+            .nav-list a {
+                font-size: 12px;
+            }
+
+            .hero-layout,
+            .about-layout,
+            .contact-layout {
+                gap: 42px;
+            }
+
+            .curriculum-layout,
+            .faq-layout,
+            .hours-layout {
+                gap: 45px;
+            }
+
+            .course {
+                padding-inline: 23px;
             }
         }
 
-        /* MOBILE RESPONSIVENESS */
+        /* =====================================================
+           MOBILE NAVIGATION
+        ===================================================== */
 
-        @media (max-width: 760px) {
-            section {
-                padding: 65px 0;
+        @media (max-width: 900px) {
+            .header-inner {
+                min-height: 77px;
+                flex-wrap: wrap;
+                padding: 12px 0;
             }
 
-            .menu-toggle {
+            .site-nav {
+                width: 100%;
+                order: 3;
+            }
+
+            .nav-list {
+                flex-wrap: wrap;
+            }
+
+            .js .menu-button {
                 display: block;
             }
 
-            nav {
-                min-height: 70px;
-            }
-
-            .nav-links {
-                display: none;
+            .js .site-nav {
                 position: absolute;
                 top: 100%;
                 left: 0;
                 right: 0;
-                background: white;
-                padding: 22px 5%;
-                border-bottom: 1px solid #e2e8f0;
-                box-shadow: 0 15px 25px rgba(0, 0, 0, 0.06);
+                display: none;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 12px 24px rgba(20, 30, 40, 0.06);
+                padding: 12px 5.5% 22px;
+            }
+
+            .js .site-nav.is-open {
+                display: block;
+            }
+
+            .js .nav-list {
                 flex-direction: column;
                 align-items: stretch;
                 gap: 0;
             }
 
-            .nav-links.open {
-                display: flex;
+            .js .nav-list li {
+                border-bottom: 1px solid var(--line);
             }
 
-            .nav-links a {
-                display: block;
-                padding: 12px 0;
+            .js .nav-list li:last-child {
+                border-bottom: 0;
             }
 
-            .hero {
-                padding: 65px 0;
-            }
-
-            .hero-grid,
-            .about-grid,
-            .hours-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 43px;
-                letter-spacing: -1px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .hero-details {
-                gap: 12px;
-                flex-direction: column;
-            }
-
-            .learning-card {
-                padding: 23px;
-                margin-top: 10px;
-                animation: none;
-            }
-
-            .about-grid {
-                gap: 30px;
-            }
-
-            .about-visual {
-                min-height: 320px;
-                padding: 25px;
-            }
-
-            .course-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .section-heading {
-                margin-bottom: 30px;
-            }
-
-            .hours-card {
-                padding: 22px;
-            }
-
-            .hours-row {
+            .js .nav-list a {
+                padding: 14px 0;
                 font-size: 14px;
             }
 
-            .brand-name {
-                font-size: 16px;
+            .nav-list a::after {
+                display: none;
             }
 
-            .logo {
-                width: 42px;
-                height: 42px;
-                font-size: 23px;
-            }
-        }
-
-        @media (max-width: 380px) {
             .hero h1 {
-                font-size: 36px;
+                font-size: clamp(40px, 5.7vw, 58px);
+                letter-spacing: -1.8px;
             }
 
-            .hero-buttons .btn {
-                width: 100%;
+            .hero-layout {
+                gap: 32px;
             }
 
-            .stat {
-                padding: 13px;
+            .section {
+                padding: 65px 0;
+            }
+
+            .course-description {
+                min-height: 100px;
             }
         }
+
+        /* =====================================================
+           MOBILE LAYOUT
+        ===================================================== */
+
+        @media (max-width: 700px) {
+            html {
+                scroll-padding-top: 145px;
+            }
+
+            .container {
+                width: 89%;
+            }
+
+            .hero {
+                padding-top: 43px;
+            }
+
+            .hero-layout,
+            .about-layout,
+            .curriculum-layout,
+            .hours-layout,
+            .faq-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-copy {
+                padding: 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 10vw, 61px);
+            }
+
+            .hero-description {
+                font-size: 15px;
+                margin-top: 19px;
+                margin-bottom: 24px;
+            }
+
+            .hero-image {
+                aspect-ratio: 5 / 4;
+            }
+
+            .hero-facts {
+                display: grid;
+                grid-template-columns: 1fr;
+                margin-top: 25px;
+            }
+
+            .fact,
+            .fact:first-child {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                padding: 15px 0;
+            }
+
+            .fact:last-child {
+                border-bottom: 0;
+            }
+
+            .photo-caption {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 25px;
+            }
+
+            .section-heading h2,
+            .about-copy h2,
+            .curriculum-intro h2,
+            .faq-intro h2,
+            .contact-copy h2 {
+                font-size: 35px;
+            }
+
+            .about-image {
+                aspect-ratio: 5 / 3;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course,
+            .course:first-child,
+            .course:last-child {
+                padding: 26px 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .course:last-child {
+                border-bottom: 0;
+            }
+
+            .course-symbol {
+                font-size: 32px;
+                margin-bottom: 13px;
+            }
+
+            .course-description {
+                min-height: auto;
+            }
+
+            .course-name {
+                font-size: 26px;
+            }
+
+            .class-item > summary {
+                grid-template-columns: 72px 1fr 29px;
+                gap: 12px;
+            }
+
+            .class-title {
+                font-size: 20px;
+            }
+
+            .class-focus {
+                font-size: 12px;
+            }
+
+            .curriculum-subject {
+                grid-template-columns: 1fr;
+                gap: 3px;
+            }
+
+            .class-body {
+                padding: 18px;
+            }
+
+            .hours {
+                padding: 45px 0;
+            }
+
+            .hours-table {
+                font-size: 13px;
+            }
+
+            .hours-table th,
+            .hours-table td {
+                padding: 17px 0;
+            }
+
+            .contact-row {
+                grid-template-columns: 90px 1fr;
+                gap: 15px;
+            }
+
+            .footer-main {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header-inner {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                row-gap: 9px;
+            }
+
+            .brand {
+                grid-row: 1;
+                grid-column: 1;
+            }
+
+            .brand-mark {
+                width: 38px;
+                height: 42px;
+                font-size: 25px;
+            }
+
+            .brand-name {
+                font-size: 17px;
+            }
+
+            .brand-location {
+                font-size: 9px;
+            }
+
+            .header-actions {
+                display: contents;
+            }
+
+            .menu-button {
+                grid-row: 1;
+                grid-column: 2;
+            }
+
+            .languages {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                justify-self: end;
+            }
+
+            .site-nav {
+                grid-column: 1 / -1;
+            }
+
+            .language-button {
+                min-height: 32px;
+                padding: 5px 11px;
+            }
+
+            .hero-actions {
+                align-items: stretch;
+            }
+
+            .hero-actions .button {
+                flex: 1 1 auto;
+            }
+        }
+
+        /* =====================================================
+           ACCESSIBILITY: REDUCED MOTION
+        ===================================================== */
 
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
             *,
             *::before,
             *::after {
                 animation: none !important;
                 transition: none !important;
-                scroll-behavior: auto !important;
             }
 
-            .js .reveal {
+            .motion .reveal {
                 opacity: 1;
                 transform: none;
             }
@@ -926,124 +1438,270 @@
 
 <body>
 
-    <!-- DEMO WEBSITE NOTICE -->
+    <a href="#main-content"
+       class="skip-link"
+       data-te="ప్రధాన విషయానికి వెళ్లండి">
+        Skip to main content
+    </a>
 
-    <div class="demo-banner">
-        DEMO WEBSITE — Fictional Tuition Centre
+    <!-- DEMONSTRATION NOTICE -->
+
+    <div class="demo-notice"
+         data-te="పోర్ట్‌ఫోలియో ప్రదర్శన — కల్పిత విద్యా సంస్థ">
+        Portfolio demonstration — fictional educational institution
     </div>
 
-    <!-- NAVIGATION -->
+    <!-- HEADER -->
 
-    <header>
-        <nav class="container" aria-label="Main navigation">
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
 
             <a href="#home" class="brand">
-                <div class="logo" aria-hidden="true">✿</div>
+                <span class="brand-mark" aria-hidden="true">L</span>
 
-                <div class="brand-name">
-                    Lotus Learning Academy
-                    <small>Learn. Grow. Discover.</small>
-                </div>
-            </a>
-
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navLinks"
-            >
-                ☰
-            </button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#courses">Courses</a></li>
-                <li><a href="#hours">Timings</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-            <a href="#contact" class="btn btn-primary nav-cta">
-                Enquire Now
-            </a>
-
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- HOME SECTION -->
-
-        <section class="hero" id="home">
-            <div class="container hero-grid">
-
-                <div class="hero-content">
-
-                    <span class="tag">
-                        Tuition for Classes 6 – 10
+                <span>
+                    <span class="brand-name">
+                        Lotus Learning Academy
                     </span>
 
-                    <h1>
-                        Build Knowledge.
-                        <span>Grow With Confidence.</span>
-                    </h1>
+                    <span class="brand-location"
+                          data-te="హైదరాబాద్, భారతదేశం">
+                        Hyderabad, India
+                    </span>
+                </span>
+            </a>
 
-                    <p>
-                        Discover a supportive learning environment focused
-                        on Mathematics, Science and English at Lotus
-                        Learning Academy, Hyderabad.
-                    </p>
+            <nav class="site-nav"
+                 id="siteNav"
+                 aria-label="Main navigation"
+                 data-aria-te="ప్రధాన నావిగేషన్">
 
-                    <div class="hero-buttons">
-                        <a href="#courses" class="btn btn-primary">
-                            Explore Subjects →
+                <ul class="nav-list">
+
+                    <li>
+                        <a href="#about" data-te="మా గురించి">
+                            About
                         </a>
+                    </li>
 
-                        <a href="#contact" class="btn btn-outline">
-                            Contact Us
+                    <li>
+                        <a href="#subjects" data-te="విషయాలు">
+                            Subjects
                         </a>
-                    </div>
+                    </li>
 
-                    <div class="hero-details">
-                        <span>📍 Hyderabad, Telangana</span>
-                        <span>🕒 Monday – Saturday</span>
-                    </div>
+                    <li>
+                        <a href="#curriculum" data-te="పాఠ్యాంశాలు">
+                            Curriculum
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hours" data-te="సమయాలు">
+                            Timings
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#faq" data-te="ప్రశ్నలు">
+                            FAQ
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact" data-te="సంప్రదించండి">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+
+                <div class="languages"
+                     role="group"
+                     aria-label="Website language"
+                     data-aria-te="వెబ్‌సైట్ భాష">
+
+                    <button type="button"
+                            class="language-button"
+                            data-language="en"
+                            lang="en"
+                            aria-pressed="true">
+                        EN
+                    </button>
+
+                    <button type="button"
+                            class="language-button"
+                            data-language="te"
+                            lang="te"
+                            aria-pressed="false">
+                        తెలుగు
+                    </button>
 
                 </div>
 
-                <div class="learning-card">
+                <button type="button"
+                        class="menu-button"
+                        id="menuButton"
+                        aria-expanded="false"
+                        aria-controls="siteNav"
+                        aria-label="Open navigation menu">
 
-                    <h2>Your Learning Journey</h2>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
 
-                    <p>Explore our core subjects</p>
+                </button>
 
-                    <div class="mini-course">
-                        <div class="mini-icon" aria-hidden="true">∑</div>
-                        <div>
-                            <strong>Mathematics</strong>
-                            <small>Numbers, logic and problem-solving</small>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HOME -->
+
+        <section class="hero" id="home">
+            <div class="container">
+
+                <div class="hero-layout">
+
+                    <div class="hero-copy">
+
+                        <span class="eyebrow"
+                              data-te="పాఠశాల విద్యకు అదనపు సహాయం">
+                            Supplementary school education
+                        </span>
+
+                        <h1 data-te="6 నుండి 10వ తరగతి వరకు ట్యూషన్ విద్య.">
+                            Tuition for<br>
+                            Classes 6–10.
+                        </h1>
+
+                        <div class="rule" aria-hidden="true"></div>
+
+                        <p class="hero-description"
+                           data-te="గణితం, సైన్స్ మరియు ఇంగ్లీష్ విషయాలలో ప్రాథమిక భావనలను అర్థం చేసుకోవడానికి, పాఠశాల పాఠ్యాంశాలను అభ్యసించడానికి ఉద్దేశించిన సాయంత్రపు విద్యా కార్యక్రమం.">
+                            A structured approach to Mathematics,
+                            Science and English, with a focus on
+                            understanding school concepts and
+                            developing independent learning skills.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="#subjects"
+                               class="button button-primary">
+
+                                <span data-te="విషయాలను చూడండి">
+                                    Explore subjects
+                                </span>
+
+                                <span class="arrow" aria-hidden="true">
+                                    →
+                                </span>
+
+                            </a>
+
+                            <a href="#curriculum"
+                               class="button button-secondary"
+                               data-te="పాఠ్యాంశాలు">
+                                View curriculum
+                            </a>
+
                         </div>
                     </div>
 
-                    <div class="mini-course">
-                        <div class="mini-icon" aria-hidden="true">⚗</div>
-                        <div>
-                            <strong>Science</strong>
-                            <small>Explore and understand concepts</small>
+                    <figure class="hero-figure">
+
+                        <div class="image-frame hero-image">
+
+                            <div class="image-fallback"
+                                 aria-hidden="true"
+                                 data-te="భారతీయ తరగతి గది">
+                                An Indian classroom
+                            </div>
+
+                            <img
+                                src="https://images.pexels.com/photos/30703604/pexels-photo-30703604.jpeg?auto=compress&cs=tinysrgb&w=1100"
+                                srcset="
+                                    https://images.pexels.com/photos/30703604/pexels-photo-30703604.jpeg?auto=compress&cs=tinysrgb&w=600 600w,
+                                    https://images.pexels.com/photos/30703604/pexels-photo-30703604.jpeg?auto=compress&cs=tinysrgb&w=1100 1100w,
+                                    https://images.pexels.com/photos/30703604/pexels-photo-30703604.jpeg?auto=compress&cs=tinysrgb&w=1500 1500w
+                                "
+                                sizes="(max-width: 700px) 89vw, 52vw"
+                                width="1100"
+                                height="880"
+                                fetchpriority="high"
+                                decoding="async"
+                                alt="Natural sunlight entering an empty Indian classroom with wooden desks and chairs."
+                                data-alt-te="చెక్క బెంచీలు ఉన్న భారతీయ తరగతి గదిలోకి వస్తున్న సహజ సూర్యకాంతి."
+                            >
+
                         </div>
+
+                        <figcaption class="photo-caption">
+
+                            <span data-te="ఉదాహరణ చిత్రం మాత్రమే. ఇది అకాడమీ భవనం కాదు.">
+                                Illustrative photograph, not academy premises.
+                            </span>
+
+                            <a href="https://www.pexels.com/photo/30703604/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Janmesh Shah / Pexels
+                            </a>
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <div class="hero-facts">
+
+                    <div class="fact">
+
+                        <span class="fact-label"
+                              data-te="విద్యా విషయాలు">
+                            Academic subjects
+                        </span>
+
+                        <span class="fact-value"
+                              data-te="గణితం, సైన్స్, ఇంగ్లీష్">
+                            Mathematics, Science, English
+                        </span>
+
                     </div>
 
-                    <div class="mini-course">
-                        <div class="mini-icon" aria-hidden="true">Aa</div>
-                        <div>
-                            <strong>English</strong>
-                            <small>Read, write and communicate</small>
-                        </div>
+                    <div class="fact">
+
+                        <span class="fact-label"
+                              data-te="తరగతులు">
+                            Classes
+                        </span>
+
+                        <span class="fact-value"
+                              data-te="6వ తరగతి నుండి 10వ తరగతి">
+                            Class 6 to Class 10
+                        </span>
+
                     </div>
 
-                    <div class="class-label">
-                        Classes 6th to 10th
+                    <div class="fact">
+
+                        <span class="fact-label"
+                              data-te="సాయంత్రపు సమయాలు">
+                            Evening tuition
+                        </span>
+
+                        <span class="fact-value"
+                              data-te="సోమ–శని, సాయంత్రం 4–8">
+                            Mon–Sat, 4–8 PM
+                        </span>
+
                     </div>
 
                 </div>
@@ -1051,318 +1709,915 @@
             </div>
         </section>
 
-        <!-- ABOUT SECTION -->
+        <!-- ABOUT -->
 
-        <section id="about">
-            <div class="container about-grid">
+        <section class="section" id="about">
 
-                <div class="about-visual reveal">
+            <div class="container about-layout">
 
-                    <h3>
-                        A Strong Foundation for Future Learning
-                    </h3>
+                <div class="about-copy reveal">
 
-                    <div class="about-stats">
+                    <span class="eyebrow" data-te="అకాడమీ గురించి">
+                        About the academy
+                    </span>
 
-                        <div class="stat">
-                            <strong>03</strong>
-                            <span>Core Subjects</span>
-                        </div>
+                    <h2 data-te="పాఠశాల విద్యకు బలమైన పునాది">
+                        A foundation for school learning.
+                    </h2>
 
-                        <div class="stat">
-                            <strong>6–10</strong>
-                            <span>Classes</span>
-                        </div>
-
-                        <div class="stat">
-                            <strong>06</strong>
-                            <span>Days a Week</span>
-                        </div>
-
-                        <div class="stat">
-                            <strong>4–8</strong>
-                            <span>Evening Hours (PM)</span>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="about-content reveal">
-
-                    <span class="eyebrow">About Us</span>
-
-                    <h2>Making Learning Simple and Meaningful</h2>
-
-                    <p>
+                    <p data-te="Lotus Learning Academy హైదరాబాద్‌లో 6 నుండి 10వ తరగతి విద్యార్థుల కోసం రూపొందించిన కల్పిత ట్యూషన్ కేంద్రం.">
                         Lotus Learning Academy is a fictional tuition
-                        centre based in Hyderabad, designed to support
-                        students from Classes 6 to 10.
+                        centre concept based in Hyderabad, created
+                        around the academic needs of students in
+                        Classes 6 to 10.
                     </p>
 
-                    <p>
-                        Our proposed learning approach focuses on
-                        understanding fundamental concepts, developing
-                        academic skills and encouraging curiosity.
+                    <p data-te="ఈ విద్యా విధానం పాఠ్యాంశాలను అర్థం చేసుకోవడం, సాధన చేయడం మరియు అభ్యాసంలో స్వతంత్రతను పెంపొందించడంపై దృష్టి పెట్టేలా రూపొందించబడింది.">
+                        The proposed approach places emphasis on
+                        understanding concepts, practising essential
+                        skills and making connections between lessons.
                     </p>
 
-                    <ul class="feature-list">
-                        <li>
-                            <span class="check">✓</span>
-                            Concept-based learning
+                    <ul class="approach-list">
+
+                        <li data-te="పాఠశాల స్థాయి భావనలకు వివరణ">
+                            Explanation of school-level concepts
                         </li>
 
-                        <li>
-                            <span class="check">✓</span>
-                            Subject-focused practice
+                        <li data-te="విషయాల వారీగా సాధన మరియు పునశ్చరణ">
+                            Subject-wise practice and revision
                         </li>
 
-                        <li>
-                            <span class="check">✓</span>
-                            School syllabus support
+                        <li data-te="తరగతికి అనుగుణమైన పాఠ్యాంశాల ప్రణాళిక">
+                            Class-appropriate academic structure
                         </li>
 
-                        <li>
-                            <span class="check">✓</span>
-                            Structured evening classes
-                        </li>
                     </ul>
 
                 </div>
 
+                <figure class="reveal">
+
+                    <div class="image-frame about-image">
+
+                        <div class="image-fallback"
+                             aria-hidden="true"
+                             data-te="అభ్యాసానికి అవసరమైన పుస్తకాలు మరియు సామగ్రి">
+                            A space for study and practice
+                        </div>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1764044371408-dca4366b31df?auto=format&fit=crop&w=850&q=78"
+                            srcset="
+                                https://images.unsplash.com/photo-1764044371408-dca4366b31df?auto=format&fit=crop&w=480&q=75 480w,
+                                https://images.unsplash.com/photo-1764044371408-dca4366b31df?auto=format&fit=crop&w=850&q=78 850w
+                            "
+                            sizes="(max-width: 700px) 89vw, 40vw"
+                            width="850"
+                            height="638"
+                            loading="lazy"
+                            decoding="async"
+                            alt="A hand writing in a notebook surrounded by study materials."
+                            data-alt-te="అభ్యాస సామగ్రితో ఉన్న నోటుపుస్తకంలో రాస్తున్న చేయి."
+                        >
+
+                    </div>
+
+                    <figcaption class="photo-caption">
+
+                        <span data-te="అభ్యాసాన్ని సూచించే ఉదాహరణ చిత్రం.">
+                            Illustrative study photograph.
+                        </span>
+
+                        <a href="https://unsplash.com/photos/gAwYPv2XzV4"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Jess Bailey / Unsplash
+                        </a>
+
+                    </figcaption>
+
+                </figure>
+
             </div>
         </section>
 
-        <!-- COURSES SECTION -->
+        <!-- SUBJECTS -->
 
-        <section class="courses" id="courses">
+        <section class="section subjects" id="subjects">
+
             <div class="container">
 
                 <div class="section-heading reveal">
 
-                    <span class="eyebrow">Our Courses</span>
+                    <h2 data-te="మా విద్యా విషయాలు">
+                        Academic subjects
+                    </h2>
 
-                    <h2>Explore Our Subjects</h2>
-
-                    <p>
-                        Subject-focused learning for students
-                        from Classes 6th to 10th.
+                    <p data-te="6 నుండి 10వ తరగతి వరకు మూడు ప్రధాన విషయాలు. ప్రతి విషయం గురించి మరింత తెలుసుకోవడానికి దానిని ఎంచుకోండి.">
+                        Three core subjects for Classes 6 to 10.
+                        Select a subject to explore its proposed areas
+                        of study.
                     </p>
 
                 </div>
 
-                <div class="course-grid">
+                <div class="course-grid reveal">
 
-                    <!-- Mathematics -->
+                    <!-- MATHEMATICS -->
 
-                    <article class="course-card reveal">
+                    <details class="course">
 
-                        <div class="course-icon" aria-hidden="true">∑</div>
+                        <summary>
 
-                        <h3>Mathematics</h3>
+                            <span class="course-symbol"
+                                  aria-hidden="true">∑</span>
 
-                        <p>
-                            Develop mathematical understanding and
-                            logical problem-solving skills.
-                        </p>
+                            <span class="course-name"
+                                  data-te="గణితం">
+                                Mathematics
+                            </span>
 
-                        <ul>
-                            <li>Arithmetic and Number Systems</li>
-                            <li>Algebra and Equations</li>
-                            <li>Geometry and Mensuration</li>
-                            <li>Problem-solving Practice</li>
-                        </ul>
+                            <span class="course-description"
+                                  data-te="సంఖ్యలు, తార్కిక ఆలోచన, గణిత భావనలు మరియు సమస్య పరిష్కార పద్ధతులు.">
+                                Numerical understanding, logical
+                                reasoning and systematic
+                                problem-solving.
+                            </span>
 
-                        <span class="course-badge">
-                            Classes 6 – 10
-                        </span>
+                            <span class="course-control">
 
-                    </article>
+                                <span data-te="పాఠ్యాంశాలను చూడండి">
+                                    Explore topics
+                                </span>
 
-                    <!-- Science -->
+                                <span class="toggle-icon"
+                                      aria-hidden="true"></span>
 
-                    <article class="course-card science reveal">
+                            </span>
 
-                        <div class="course-icon" aria-hidden="true">⚗</div>
+                        </summary>
 
-                        <h3>Science</h3>
+                        <div class="course-body">
+                            <ul>
 
-                        <p>
-                            Understand the natural world through
-                            scientific concepts and explanations.
-                        </p>
+                                <li data-te="సంఖ్యలు మరియు అంకగణితం">
+                                    Number systems and arithmetic
+                                </li>
 
-                        <ul>
-                            <li>Physics Fundamentals</li>
-                            <li>Chemistry Concepts</li>
-                            <li>Biology and Life Sciences</li>
-                            <li>Scientific Reasoning</li>
-                        </ul>
+                                <li data-te="బీజగణితం మరియు సమీకరణాలు">
+                                    Algebra and equations
+                                </li>
 
-                        <span class="course-badge">
-                            Classes 6 – 10
-                        </span>
+                                <li data-te="జ్యామితి మరియు కొలతలు">
+                                    Geometry and mensuration
+                                </li>
 
-                    </article>
+                                <li data-te="గణాంకాలు మరియు సమస్య పరిష్కారం">
+                                    Statistics and problem-solving
+                                </li>
 
-                    <!-- English -->
+                            </ul>
+                        </div>
 
-                    <article class="course-card english reveal">
+                    </details>
 
-                        <div class="course-icon" aria-hidden="true">Aa</div>
+                    <!-- SCIENCE -->
 
-                        <h3>English</h3>
+                    <details class="course">
 
-                        <p>
-                            Strengthen language skills and develop
-                            clear, confident communication.
-                        </p>
+                        <summary>
 
-                        <ul>
-                            <li>Grammar and Vocabulary</li>
-                            <li>Reading Comprehension</li>
-                            <li>Writing Skills</li>
-                            <li>English Communication</li>
-                        </ul>
+                            <span class="course-symbol"
+                                  aria-hidden="true">O₂</span>
 
-                        <span class="course-badge">
-                            Classes 6 – 10
-                        </span>
+                            <span class="course-name"
+                                  data-te="సైన్స్">
+                                Science
+                            </span>
 
-                    </article>
+                            <span class="course-description"
+                                  data-te="ప్రకృతి, పదార్థం, శక్తి మరియు జీవుల గురించి శాస్త్రీయ భావనలను అర్థం చేసుకోవడం.">
+                                Explore matter, energy, living systems
+                                and the scientific principles behind
+                                everyday observations.
+                            </span>
+
+                            <span class="course-control">
+
+                                <span data-te="పాఠ్యాంశాలను చూడండి">
+                                    Explore topics
+                                </span>
+
+                                <span class="toggle-icon"
+                                      aria-hidden="true"></span>
+
+                            </span>
+
+                        </summary>
+
+                        <div class="course-body">
+                            <ul>
+
+                                <li data-te="భౌతిక శాస్త్ర ప్రాథమిక అంశాలు">
+                                    Fundamentals of physics
+                                </li>
+
+                                <li data-te="రసాయన శాస్త్ర భావనలు">
+                                    Chemistry concepts
+                                </li>
+
+                                <li data-te="జీవశాస్త్రం మరియు పర్యావరణం">
+                                    Biology and the environment
+                                </li>
+
+                                <li data-te="శాస్త్రీయ ఆలోచన మరియు పరిశీలన">
+                                    Scientific reasoning and observation
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </details>
+
+                    <!-- ENGLISH -->
+
+                    <details class="course">
+
+                        <summary>
+
+                            <span class="course-symbol"
+                                  aria-hidden="true">Aa</span>
+
+                            <span class="course-name"
+                                  data-te="ఇంగ్లీష్">
+                                English
+                            </span>
+
+                            <span class="course-description"
+                                  data-te="చదవడం, రాయడం, వ్యాకరణం, పదజాలం మరియు స్పష్టమైన సంభాషణ నైపుణ్యాలు.">
+                                Reading, writing, grammar and
+                                communication skills for school
+                                and everyday learning.
+                            </span>
+
+                            <span class="course-control">
+
+                                <span data-te="పాఠ్యాంశాలను చూడండి">
+                                    Explore topics
+                                </span>
+
+                                <span class="toggle-icon"
+                                      aria-hidden="true"></span>
+
+                            </span>
+
+                        </summary>
+
+                        <div class="course-body">
+                            <ul>
+
+                                <li data-te="వ్యాకరణం మరియు పదజాలం">
+                                    Grammar and vocabulary
+                                </li>
+
+                                <li data-te="చదివిన విషయాన్ని అర్థం చేసుకోవడం">
+                                    Reading comprehension
+                                </li>
+
+                                <li data-te="సృజనాత్మక మరియు పాఠశాల స్థాయి రచన">
+                                    Creative and academic writing
+                                </li>
+
+                                <li data-te="మాట్లాడటం మరియు భావ వ్యక్తీకరణ">
+                                    Speaking and expression
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CLASS-WISE CURRICULUM -->
+
+        <section class="section" id="curriculum">
+
+            <div class="container curriculum-layout">
+
+                <div class="curriculum-intro reveal">
+
+                    <h2 data-te="తరగతుల వారీగా పాఠ్యాంశాలు">
+                        Learning by class.
+                    </h2>
+
+                    <p data-te="ప్రాథమిక భావనల నుండి ఉన్నత పాఠశాల స్థాయి అంశాల వరకు క్రమమైన అభ్యాసం.">
+                        A gradual progression from foundational
+                        concepts to more advanced secondary-school
+                        topics.
+                    </p>
+
+                    <p data-te="ప్రతి తరగతిలోని సూచనాత్మక అంశాలను తెలుసుకోవడానికి తరగతిని ఎంచుకోండి.">
+                        Expand each class to view an indicative
+                        subject overview.
+                    </p>
+
+                    <p class="curriculum-note"
+                       data-te="ఇవి ఉదాహరణ పాఠ్యాంశాలు మాత్రమే. విద్యా బోర్డు మరియు పాఠశాల ఆధారంగా అసలు పాఠ్యాంశాలు మారవచ్చు.">
+                        This is an illustrative curriculum, not an
+                        official board syllabus. Topics may vary
+                        depending on the school and education board.
+                    </p>
+
+                </div>
+
+                <div class="curriculum-list reveal">
+
+                    <!-- CLASS 6 -->
+
+                    <details class="class-item" open>
+
+                        <summary>
+
+                            <span class="class-title"
+                                  data-te="6వ తరగతి">
+                                Class 6
+                            </span>
+
+                            <span class="class-focus"
+                                  data-te="ప్రాథమిక భావనలు">
+                                Building foundations
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="class-body">
+
+                            <div class="curriculum-subject">
+                                <strong data-te="గణితం">
+                                    Mathematics
+                                </strong>
+
+                                <p data-te="సంఖ్యలు, భిన్నాలు, నిష్పత్తులు మరియు ప్రాథమిక జ్యామితి.">
+                                    Numbers, fractions, ratios and
+                                    basic geometry.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="సైన్స్">Science</strong>
+
+                                <p data-te="ఆహారం, పదార్థాలు, మొక్కలు, చలనం మరియు పరిసరాలు.">
+                                    Food, materials, plants, motion and
+                                    the environment.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="ఇంగ్లీష్">English</strong>
+
+                                <p data-te="వాక్య నిర్మాణం, భాషా భాగాలు, చదవడం మరియు పేరా రాయడం.">
+                                    Sentence structure, parts of speech,
+                                    reading and paragraph writing.
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+
+                    <!-- CLASS 7 -->
+
+                    <details class="class-item">
+
+                        <summary>
+
+                            <span class="class-title"
+                                  data-te="7వ తరగతి">
+                                Class 7
+                            </span>
+
+                            <span class="class-focus"
+                                  data-te="భావనల విస్తరణ">
+                                Developing understanding
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="class-body">
+
+                            <div class="curriculum-subject">
+                                <strong data-te="గణితం">
+                                    Mathematics
+                                </strong>
+
+                                <p data-te="పూర్ణాంకాలు, సమీకరణాలు, శాతాలు మరియు జ్యామితి.">
+                                    Integers, equations, percentages
+                                    and geometry.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="సైన్స్">Science</strong>
+
+                                <p data-te="ఉష్ణం, పోషణ, శ్వాసక్రియ మరియు పదార్థ మార్పులు.">
+                                    Heat, nutrition, respiration and
+                                    changes in materials.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="ఇంగ్లీష్">English</strong>
+
+                                <p data-te="కాలాలు, పదజాలం, అవగాహన మరియు లేఖ రచన.">
+                                    Tenses, vocabulary, comprehension
+                                    and letter writing.
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+
+                    <!-- CLASS 8 -->
+
+                    <details class="class-item">
+
+                        <summary>
+
+                            <span class="class-title"
+                                  data-te="8వ తరగతి">
+                                Class 8
+                            </span>
+
+                            <span class="class-focus"
+                                  data-te="భావనల అన్వయం">
+                                Applying concepts
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="class-body">
+
+                            <div class="curriculum-subject">
+                                <strong data-te="గణితం">
+                                    Mathematics
+                                </strong>
+
+                                <p data-te="కరణీయ సంఖ్యలు, బీజగణిత సమాసాలు మరియు కొలతలు.">
+                                    Rational numbers, algebraic
+                                    expressions and mensuration.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="సైన్స్">Science</strong>
+
+                                <p data-te="బలం, పీడనం, ఘర్షణ, కణాలు మరియు సూక్ష్మజీవులు.">
+                                    Force, pressure, friction, cells
+                                    and microorganisms.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="ఇంగ్లీష్">English</strong>
+
+                                <p data-te="వ్యాకరణ అన్వయం, అవగాహన మరియు విస్తృత రచన.">
+                                    Applied grammar, comprehension and
+                                    extended writing.
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+
+                    <!-- CLASS 9 -->
+
+                    <details class="class-item">
+
+                        <summary>
+
+                            <span class="class-title"
+                                  data-te="9వ తరగతి">
+                                Class 9
+                            </span>
+
+                            <span class="class-focus"
+                                  data-te="ఉన్నత పాఠశాల స్థాయి సిద్ధత">
+                                Secondary-school preparation
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="class-body">
+
+                            <div class="curriculum-subject">
+                                <strong data-te="గణితం">
+                                    Mathematics
+                                </strong>
+
+                                <p data-te="బహుపదులు, నిరూపక జ్యామితి, త్రిభుజాలు మరియు గణాంకాలు.">
+                                    Polynomials, coordinate geometry,
+                                    triangles and statistics.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="సైన్స్">Science</strong>
+
+                                <p data-te="చలనం, బలం, పరమాణువులు, కణాలు మరియు కణజాలాలు.">
+                                    Motion, force, atoms, cells and
+                                    tissues.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="ఇంగ్లీష్">English</strong>
+
+                                <p data-te="సాహిత్య అవగాహన, వ్యాకరణం మరియు నిర్మాణాత్మక రచన.">
+                                    Literary comprehension, grammar
+                                    and structured composition.
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+
+                    <!-- CLASS 10 -->
+
+                    <details class="class-item">
+
+                        <summary>
+
+                            <span class="class-title"
+                                  data-te="10వ తరగతి">
+                                Class 10
+                            </span>
+
+                            <span class="class-focus"
+                                  data-te="పునశ్చరణ మరియు పరీక్షల సిద్ధత">
+                                Revision and examination preparation
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <div class="class-body">
+
+                            <div class="curriculum-subject">
+                                <strong data-te="గణితం">
+                                    Mathematics
+                                </strong>
+
+                                <p data-te="ద్విఘాత సమీకరణాలు, త్రికోణమితి, జ్యామితి మరియు సంభావ్యత.">
+                                    Quadratic equations, trigonometry,
+                                    geometry and probability.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="సైన్స్">Science</strong>
+
+                                <p data-te="విద్యుత్, కాంతి, రసాయన చర్యలు మరియు జీవ ప్రక్రియలు.">
+                                    Electricity, light, chemical
+                                    reactions and life processes.
+                                </p>
+                            </div>
+
+                            <div class="curriculum-subject">
+                                <strong data-te="ఇంగ్లీష్">English</strong>
+
+                                <p data-te="పఠన అవగాహన, వ్యాకరణ పునశ్చరణ, సాహిత్యం మరియు పరీక్షా స్థాయి రచన.">
+                                    Reading comprehension, grammar
+                                    revision, literature and
+                                    examination-style writing.
+                                </p>
+                            </div>
+
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- OPENING HOURS -->
+
+        <section class="hours" id="hours">
+
+            <div class="container hours-layout">
+
+                <div class="hours-copy reveal">
+
+                    <h2 data-te="అకాడమీ సమయాలు">
+                        Academy hours
+                    </h2>
+
+                    <p data-te="పాఠశాల సమయం తర్వాత సాయంత్రపు అభ్యాసానికి ఉద్దేశించిన వారపు సమయ పట్టిక.">
+                        The proposed weekly schedule is designed
+                        around after-school evening tuition.
+                    </p>
+
+                </div>
+
+                <div class="reveal">
+
+                    <table class="hours-table"
+                           aria-label="Weekly opening hours"
+                           data-aria-te="వారపు ప్రారంభ సమయాలు">
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row"
+                                    data-te="సోమవారం – శనివారం">
+                                    Monday – Saturday
+                                </th>
+
+                                <td data-te="సాయంత్రం 4:00 – 8:00">
+                                    4:00 PM – 8:00 PM
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" data-te="ఆదివారం">
+                                    Sunday
+                                </th>
+
+                                <td data-te="మూసివేయబడుతుంది">
+                                    Closed
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <p class="timezone-note"
+                       data-te="భారత ప్రామాణిక సమయం (IST)">
+                        Indian Standard Time (IST)
+                    </p>
 
                 </div>
 
             </div>
         </section>
 
-        <!-- OPENING HOURS SECTION -->
+        <!-- FAQ -->
 
-        <section id="hours">
-            <div class="container hours-grid">
+        <section class="section" id="faq">
 
-                <div class="hours-content reveal">
+            <div class="container faq-layout">
 
-                    <span class="eyebrow">Opening Hours</span>
+                <div class="faq-intro reveal">
 
-                    <h2>Learning Beyond School Hours</h2>
+                    <h2 data-te="తరచుగా అడిగే ప్రశ్నలు">
+                        Frequently asked questions
+                    </h2>
 
-                    <p>
-                        Evening tuition sessions are scheduled from
-                        Monday to Saturday, between 4:00 PM and 8:00 PM.
+                    <p data-te="తరగతులు, విషయాలు మరియు ఈ ప్రదర్శన వెబ్‌సైట్ గురించి సమాచారం.">
+                        Information about the proposed programme
+                        and this demonstration website.
                     </p>
 
-                    <a href="#contact" class="btn btn-primary">
-                        Contact the Academy →
-                    </a>
-
                 </div>
 
-                <div class="hours-card reveal">
+                <div class="faq-list reveal">
 
-                    <h3>🕒 Weekly Schedule</h3>
+                    <details class="faq-item" name="academy-faq">
 
-                    <div class="hours-row">
-                        <span>Monday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                        <summary>
 
-                    <div class="hours-row">
-                        <span>Tuesday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                            <span data-te="ఏ తరగతులకు ట్యూషన్ అందుబాటులో ఉంటుంది?">
+                                Which classes are covered?
+                            </span>
 
-                    <div class="hours-row">
-                        <span>Wednesday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
 
-                    <div class="hours-row">
-                        <span>Thursday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                        </summary>
 
-                    <div class="hours-row">
-                        <span>Friday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                        <p class="faq-answer"
+                           data-te="ఈ కార్యక్రమం 6, 7, 8, 9 మరియు 10వ తరగతి విద్యార్థుల కోసం రూపొందించబడింది.">
+                            The proposed programme covers Classes
+                            6, 7, 8, 9 and 10.
+                        </p>
 
-                    <div class="hours-row">
-                        <span>Saturday</span>
-                        <span>4:00 PM – 8:00 PM</span>
-                    </div>
+                    </details>
 
-                    <div class="hours-row closed">
-                        <span>Sunday</span>
-                        <span>Closed</span>
-                    </div>
+                    <details class="faq-item" name="academy-faq">
+
+                        <summary>
+
+                            <span data-te="ఏ విషయాలు బోధించబడతాయి?">
+                                Which subjects are included?
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <p class="faq-answer"
+                           data-te="గణితం, సైన్స్ మరియు ఇంగ్లీష్ మూడు ప్రధాన విషయాలు.">
+                            Mathematics, Science and English are
+                            the three core subjects.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item" name="academy-faq">
+
+                        <summary>
+
+                            <span data-te="ట్యూషన్ సమయాలు ఏమిటి?">
+                                What are the tuition timings?
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <p class="faq-answer"
+                           data-te="సోమవారం నుండి శనివారం వరకు సాయంత్రం 4 నుండి 8 గంటల వరకు. ఆదివారం సెలవు.">
+                            Monday to Saturday, from 4:00 PM to
+                            8:00 PM. Sunday is closed.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item" name="academy-faq">
+
+                        <summary>
+
+                            <span data-te="ఇది అధికారిక విద్యా బోర్డు పాఠ్యాంశమా?">
+                                Is this an official board curriculum?
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <p class="faq-answer"
+                           data-te="కాదు. చూపించిన అంశాలు ఉదాహరణలు మాత్రమే. అసలు పాఠ్యాంశాలు పాఠశాల మరియు విద్యా బోర్డు ఆధారంగా మారుతాయి.">
+                            No. The topics shown provide an illustrative
+                            overview. Actual topics depend on the
+                            student's school and education board.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item" name="academy-faq">
+
+                        <summary>
+
+                            <span data-te="ప్రవేశాల కోసం దరఖాస్తు చేయవచ్చా?">
+                                Are admissions currently available?
+                            </span>
+
+                            <span class="toggle-icon"
+                                  aria-hidden="true"></span>
+
+                        </summary>
+
+                        <p class="faq-answer"
+                           data-te="కాదు. ఇది కల్పిత సంస్థ కోసం రూపొందించిన పోర్ట్‌ఫోలియో ప్రదర్శన. నిజమైన ప్రవేశాలు లేదా విద్యా సేవలు అందుబాటులో లేవు.">
+                            No. Lotus Learning Academy is fictional.
+                            This website is a portfolio demonstration
+                            and does not provide actual admissions
+                            or tuition services.
+                        </p>
+
+                    </details>
 
                 </div>
-
             </div>
         </section>
 
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT -->
 
-        <section class="contact" id="contact">
-            <div class="container">
+        <section class="section contact" id="contact">
 
-                <div class="section-heading reveal">
+            <div class="container contact-layout">
 
-                    <span class="eyebrow">Contact Us</span>
+                <div class="contact-copy reveal">
 
-                    <h2>Let’s Talk About Learning</h2>
+                    <h2 data-te="సంప్రదింపు సమాచారం">
+                        Contact information
+                    </h2>
 
-                    <p>
-                        Contact information for Lotus Learning Academy.
-                        All details below are demonstration placeholders.
+                    <p data-te="హైదరాబాద్‌లోని కల్పిత విద్యా సంస్థ కోసం రూపొందించిన సంప్రదింపు విభాగం.">
+                        Contact information for the Hyderabad-based
+                        fictional academy concept.
                     </p>
 
-                </div>
-
-                <div class="contact-grid">
-
-                    <article class="contact-card reveal">
-
-                        <div class="contact-icon" aria-hidden="true">📍</div>
-
-                        <h3>Location</h3>
-
-                        <p>Hyderabad, Telangana, India</p>
-
-                        <small>Street address placeholder</small>
-
-                    </article>
-
-                    <article class="contact-card reveal">
-
-                        <div class="contact-icon" aria-hidden="true">☎</div>
-
-                        <h3>Phone Number</h3>
-
-                        <p>+91 XXXXX XXXXX</p>
-
-                        <small>Placeholder number</small>
-
-                    </article>
-
-                    <article class="contact-card reveal">
-
-                        <div class="contact-icon" aria-hidden="true">✉</div>
-
-                        <h3>Email Address</h3>
-
-                        <p>lotusacademy@example.com</p>
-
-                        <small>Placeholder email</small>
-
-                    </article>
+                    <div class="contact-demo-note"
+                         data-te="ఇది ప్రదర్శన వెబ్‌సైట్ మాత్రమే. నిజమైన ఫోన్ నంబర్, ఈమెయిల్ చిరునామా మరియు ప్రవేశాల సేవలు అందుబాటులో లేవు.">
+                        This is a demonstration only. No actual
+                        phone number, email address or admissions
+                        service is provided.
+                    </div>
 
                 </div>
 
-                <div class="contact-notice">
-                    This is a demonstration website for a fictional
-                    tuition centre. No actual admissions, services
-                    or contact facilities are provided.
+                <div class="reveal">
+
+                    <div class="contact-details">
+
+                        <div class="contact-row">
+
+                            <strong data-te="ప్రాంతం">
+                                Location
+                            </strong>
+
+                            <span data-te="హైదరాబాద్, తెలంగాణ, భారతదేశం">
+                                Hyderabad, Telangana, India
+                            </span>
+
+                        </div>
+
+                        <div class="contact-row">
+
+                            <strong data-te="చిరునామా">
+                                Address
+                            </strong>
+
+                            <span data-te="చిరునామా కోసం ప్రదర్శన స్థలం">
+                                Address placeholder
+                            </span>
+
+                        </div>
+
+                        <div class="contact-row">
+
+                            <strong data-te="ఫోన్">Phone</strong>
+
+                            <span>+91 XXXXX XXXXX</span>
+
+                        </div>
+
+                        <div class="contact-row">
+
+                            <strong data-te="ఈమెయిల్">Email</strong>
+
+                            <span data-te="ఈమెయిల్ చిరునామా కోసం ప్రదర్శన స్థలం">
+                                Email address placeholder
+                            </span>
+
+                        </div>
+
+                        <div class="contact-row">
+
+                            <strong data-te="సమయాలు">Hours</strong>
+
+                            <span data-te="సోమ–శని, సాయంత్రం 4–8">
+                                Mon–Sat, 4:00 PM – 8:00 PM
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-buttons">
+
+                        <button type="button"
+                                class="button"
+                                disabled
+                                data-te="ఫోన్ ద్వారా సంప్రదించండి">
+                            Phone enquiry
+                        </button>
+
+                        <button type="button"
+                                class="button"
+                                disabled
+                                data-te="ఈమెయిల్ ద్వారా సంప్రదించండి">
+                            Email enquiry
+                        </button>
+
+                    </div>
+
+                    <p class="disabled-note"
+                       data-te="ఇది కల్పిత ప్రదర్శన కావడంతో సంప్రదింపు బటన్లు నిలిపివేయబడ్డాయి.">
+                        Enquiry buttons are disabled because this
+                        is a fictional demonstration.
+                    </p>
+
                 </div>
 
             </div>
@@ -1372,149 +2627,404 @@
 
     <!-- FOOTER -->
 
-    <footer>
+    <footer class="footer">
+
         <div class="container">
 
-            <p>
-                © <span id="year">2026</span>
-                <strong>Lotus Learning Academy.</strong>
-            </p>
+            <div class="footer-main">
 
-            <p>Fictional business · Demo website · Hyderabad, India</p>
+                <div>
+
+                    <div class="footer-brand">
+                        Lotus Learning Academy
+                    </div>
+
+                    <p class="footer-description"
+                       data-te="హైదరాబాద్, భారతదేశం">
+                        Hyderabad, India
+                    </p>
+
+                </div>
+
+                <nav class="footer-links"
+                     aria-label="Footer navigation"
+                     data-aria-te="దిగువ నావిగేషన్">
+
+                    <a href="#home" data-te="హోమ్">
+                        Home
+                    </a>
+
+                    <a href="#subjects" data-te="విషయాలు">
+                        Subjects
+                    </a>
+
+                    <a href="#curriculum" data-te="పాఠ్యాంశాలు">
+                        Curriculum
+                    </a>
+
+                    <a href="#contact" data-te="సంప్రదించండి">
+                        Contact
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span data-te="కల్పిత విద్యా సంస్థ — పోర్ట్‌ఫోలియో ప్రదర్శన మాత్రమే.">
+                    Fictional educational institution.
+                    Portfolio demonstration only.
+                </span>
+
+                <span class="license-links">
+
+                    <span data-te="చిత్రాల లైసెన్సులు:">
+                        Photography licenses:
+                    </span>
+
+                    <a href="https://www.pexels.com/license/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Pexels
+                    </a>
+
+                    &nbsp;·&nbsp;
+
+                    <a href="https://unsplash.com/license"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Unsplash
+                    </a>
+
+                </span>
+
+            </div>
 
         </div>
+
     </footer>
 
-    <!-- BACK TO TOP BUTTON -->
-
-    <button
-        class="back-to-top"
-        id="backToTop"
-        aria-label="Back to top"
-    >
-        ↑
-    </button>
-
     <script>
-        // Mobile navigation
+        "use strict";
 
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
+        document.documentElement.classList.add("js");
 
-        function closeMenu() {
-            navLinks.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Open navigation menu");
-            menuToggle.textContent = "☰";
+        /* =====================================================
+           MOBILE NAVIGATION
+        ===================================================== */
+
+        const menuButton = document.getElementById("menuButton");
+        const siteNav = document.getElementById("siteNav");
+        const siteHeader = document.getElementById("siteHeader");
+
+        let currentLanguage = "en";
+
+        function updateMenuLabel() {
+            const isOpen =
+                menuButton.getAttribute("aria-expanded") === "true";
+
+            const labels = {
+                en: {
+                    open: "Open navigation menu",
+                    close: "Close navigation menu"
+                },
+                te: {
+                    open: "నావిగేషన్ మెనూను తెరవండి",
+                    close: "నావిగేషన్ మెనూను మూసివేయండి"
+                }
+            };
+
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen
+                    ? labels[currentLanguage].close
+                    : labels[currentLanguage].open
+            );
         }
 
-        menuToggle.addEventListener("click", function () {
-            const isOpen = navLinks.classList.toggle("open");
+        function setMenuState(isOpen) {
+            siteNav.classList.toggle("is-open", isOpen);
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
             );
 
-            menuToggle.textContent = isOpen ? "✕" : "☰";
+            updateMenuLabel();
+        }
+
+        menuButton.addEventListener("click", function () {
+
+            const currentlyOpen =
+                menuButton.getAttribute("aria-expanded") === "true";
+
+            setMenuState(!currentlyOpen);
+
         });
 
-        document.querySelectorAll(".nav-links a").forEach(function (link) {
-            link.addEventListener("click", closeMenu);
+        siteNav.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+                setMenuState(false);
+            });
+
         });
 
         document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-                if (navLinks.classList.contains("open")) {
-                    closeMenu();
-                    menuToggle.focus();
-                }
+
+            if (
+                event.key === "Escape" &&
+                menuButton.getAttribute("aria-expanded") === "true"
+            ) {
+                setMenuState(false);
+                menuButton.focus();
             }
+
         });
 
         document.addEventListener("click", function (event) {
-            if (
-                !navLinks.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
-                closeMenu();
+
+            if (!siteHeader.contains(event.target)) {
+                setMenuState(false);
             }
+
         });
 
         window.addEventListener("resize", function () {
-            if (window.innerWidth > 760) {
-                closeMenu();
+
+            if (window.innerWidth > 900) {
+                setMenuState(false);
             }
+
         });
 
-        // Smooth scroll reveal animations
+        /* =====================================================
+           ENGLISH AND TELUGU LANGUAGE SWITCHER
+        ===================================================== */
 
-        const revealElements = document.querySelectorAll(".reveal");
+        const translatedElements =
+            document.querySelectorAll("[data-te]");
 
-        if ("IntersectionObserver" in window) {
+        const translatedAria =
+            document.querySelectorAll("[data-aria-te]");
 
-            document.documentElement.classList.add("js");
+        const translatedImages =
+            document.querySelectorAll("[data-alt-te]");
 
-            const observer = new IntersectionObserver(
+        const languageButtons =
+            document.querySelectorAll("[data-language]");
+
+        const originalContent = new Map();
+        const originalAria = new Map();
+        const originalAlt = new Map();
+
+        translatedElements.forEach(function (element) {
+            originalContent.set(element, element.innerHTML);
+        });
+
+        translatedAria.forEach(function (element) {
+            originalAria.set(
+                element,
+                element.getAttribute("aria-label")
+            );
+        });
+
+        translatedImages.forEach(function (element) {
+            originalAlt.set(
+                element,
+                element.getAttribute("alt")
+            );
+        });
+
+        function setLanguage(language) {
+
+            currentLanguage = language === "te" ? "te" : "en";
+
+            document.documentElement.lang = currentLanguage;
+
+            translatedElements.forEach(function (element) {
+
+                if (currentLanguage === "te") {
+                    element.textContent = element.dataset.te;
+                } else {
+                    element.innerHTML = originalContent.get(element);
+                }
+
+            });
+
+            translatedAria.forEach(function (element) {
+
+                element.setAttribute(
+                    "aria-label",
+                    currentLanguage === "te"
+                        ? element.dataset.ariaTe
+                        : originalAria.get(element)
+                );
+
+            });
+
+            translatedImages.forEach(function (element) {
+
+                element.setAttribute(
+                    "alt",
+                    currentLanguage === "te"
+                        ? element.dataset.altTe
+                        : originalAlt.get(element)
+                );
+
+            });
+
+            languageButtons.forEach(function (button) {
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(button.dataset.language === currentLanguage)
+                );
+
+            });
+
+            document.title =
+                currentLanguage === "te"
+                    ? "Lotus Learning Academy | 6 నుండి 10వ తరగతి ట్యూషన్"
+                    : "Lotus Learning Academy | Tuition for Classes 6–10";
+
+            updateMenuLabel();
+
+            try {
+                localStorage.setItem(
+                    "lotus-language",
+                    currentLanguage
+                );
+            } catch (error) {
+                // Storage may be unavailable in private browsing.
+            }
+
+        }
+
+        languageButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+                setLanguage(button.dataset.language);
+            });
+
+        });
+
+        try {
+
+            const savedLanguage =
+                localStorage.getItem("lotus-language");
+
+            if (savedLanguage === "te") {
+                setLanguage("te");
+            }
+
+        } catch (error) {
+            // English remains the default language.
+        }
+
+        /* =====================================================
+           ACCESSIBLE FAQ ACCORDION
+        ===================================================== */
+
+        const faqItems =
+            document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(function (item) {
+
+            item.addEventListener("toggle", function () {
+
+                if (item.open) {
+
+                    faqItems.forEach(function (otherItem) {
+
+                        if (otherItem !== item) {
+                            otherItem.open = false;
+                        }
+
+                    });
+
+                }
+
+            });
+
+        });
+
+        /* =====================================================
+           SUBTLE SCROLL REVEAL
+        ===================================================== */
+
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        if (
+            "IntersectionObserver" in window &&
+            !prefersReducedMotion.matches
+        ) {
+
+            document.documentElement.classList.add("motion");
+
+            const revealObserver = new IntersectionObserver(
                 function (entries) {
 
                     entries.forEach(function (entry) {
 
                         if (entry.isIntersecting) {
-                            entry.target.classList.add("active");
-                            observer.unobserve(entry.target);
+
+                            entry.target.classList.add("is-visible");
+
+                            revealObserver.unobserve(entry.target);
+
                         }
 
                     });
 
                 },
                 {
-                    threshold: 0.12
+                    threshold: 0.08,
+                    rootMargin: "0px 0px -15px 0px"
                 }
             );
 
-            revealElements.forEach(function (element) {
-                observer.observe(element);
-            });
-
-        }
-
-        // Back to top button
-
-        const backToTop = document.getElementById("backToTop");
-
-        function updateBackToTop() {
-            backToTop.classList.toggle(
-                "visible",
-                window.scrollY > 400
+            document.querySelectorAll(".reveal").forEach(
+                function (element) {
+                    revealObserver.observe(element);
+                }
             );
+
         }
 
-        window.addEventListener("scroll", updateBackToTop, {
-            passive: true
-        });
+        /* =====================================================
+           IMAGE ERROR FALLBACK
+        ===================================================== */
 
-        updateBackToTop();
+        document.querySelectorAll(".image-frame img").forEach(
+            function (image) {
 
-        backToTop.addEventListener("click", function () {
+                function showFallback() {
 
-            const reducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
+                    image.hidden = true;
 
-            window.scrollTo({
-                top: 0,
-                behavior: reducedMotion ? "auto" : "smooth"
-            });
+                    const fallback =
+                        image.parentElement.querySelector(
+                            ".image-fallback"
+                        );
 
-        });
+                    if (fallback) {
+                        fallback.removeAttribute("aria-hidden");
+                    }
 
-        // Automatically update the footer year
+                }
 
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+                image.addEventListener("error", showFallback);
+
+                if (image.complete && image.naturalWidth === 0) {
+                    showFallback();
+                }
+
+            }
+        );
     </script>
 
 </body>
